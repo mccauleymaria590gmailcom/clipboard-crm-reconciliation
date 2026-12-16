@@ -238,7 +238,7 @@ A recorded walkthrough demonstrates the reconciliation review interface and sele
 
 
 
-\*\*Demo video:\*\* Link to be added before submission.
+**Demo video:** [Watch the CRM Reconciliation Walkthrough](https://drive.google.com/file/d/163hUumz-NGeNRdQEcm38ESCrSUu__jlV/view?usp=drive_link)
 
 
 
