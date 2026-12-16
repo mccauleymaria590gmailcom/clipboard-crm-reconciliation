@@ -1,0 +1,32 @@
+﻿name: Daily Bellhaven CRM Reconciliation
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 python-dotenv
+      - name: Refresh website and CRM data
+        env:
+          CRM_API_TOKEN: ${{ secrets.CRM_API_TOKEN }}
+        run: |
+          python scrape_bellhaven.py
+          python fetch_crm_accounts.py
+          python analyze_reconciliation.py
+      - name: Upload diagnostic for human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: bellhaven-reconciliation
+          path: data/reconciliation_diagnostic.json
